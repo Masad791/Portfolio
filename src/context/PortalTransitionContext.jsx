@@ -445,7 +445,7 @@ export function PortalTransitionProvider({ children }) {
       >
         <defs>
           <filter id="mo-rim-glow" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="0" stdDeviation="8" floodColor="var(--bh-red, #ff4a1c)" floodOpacity="0.85" />
+            <feDropShadow dx="0" dy="0" stdDeviation="8" floodColor="var(--bh-red, #1d1c1a)" floodOpacity="0.85" />
             <feDropShadow dx="0" dy="0" stdDeviation="22" floodColor="#d7ed45" floodOpacity="0.45" />
           </filter>
         </defs>
@@ -454,14 +454,14 @@ export function PortalTransitionProvider({ children }) {
         <g ref={blobGroupRef}>
           <path
             ref={fillPathRef}
-            fill="var(--bg, #0a0a0b)"
+            fill="var(--bg, #1e1d1b)"
             fillRule="evenodd"
             d=""
           />
           <path
             ref={rimPathRef}
             fill="none"
-            stroke="var(--bh-red, #ff4a1c)"
+            stroke="var(--bh-red, #1d1c1a)"
             strokeWidth="3.5"
             filter="url(#mo-rim-glow)"
             opacity="0"
@@ -471,7 +471,7 @@ export function PortalTransitionProvider({ children }) {
 
         {/* 2. Text Stencil Stargate Zoom Layer */}
         <g ref={textPortalGroupRef} style={{ display: 'none' }}>
-          <rect ref={textPortalBgRef} x="0" y="0" width="100%" height="100%" fill="var(--bg, #0a0a0b)" opacity="0" />
+          <rect ref={textPortalBgRef} x="0" y="0" width="100%" height="100%" fill="var(--bg, #1e1d1b)" opacity="0" />
           <text
             ref={textPortalWordRef}
             x="0"
@@ -479,7 +479,7 @@ export function PortalTransitionProvider({ children }) {
             textAnchor="middle"
             dominantBaseline="central"
             fill="var(--fg, #ffffff)"
-            stroke="var(--bh-red, #ff4a1c)"
+            stroke="var(--bh-red, #1d1c1a)"
             strokeWidth="2"
             style={{
               fontFamily: '"Space Grotesk", sans-serif',
@@ -500,8 +500,8 @@ export function PortalTransitionProvider({ children }) {
             <path
               key={i}
               className="mo-ap-blade"
-              fill={i % 2 === 0 ? 'var(--bg, #0a0a0b)' : '#121316'}
-              stroke="var(--line, rgba(255, 74, 28, 0.3))"
+              fill={i % 2 === 0 ? 'var(--bg, #1e1d1b)' : '#2a2825'}
+              stroke="var(--line, rgba(29, 28, 26, 0.3))"
               strokeWidth="1"
               d=""
             />
@@ -510,7 +510,7 @@ export function PortalTransitionProvider({ children }) {
 
         {/* 4. Multi-Column Waterfall Curtain Layer */}
         <g ref={curtainGroupRef} style={{ display: 'none' }}>
-          {['#0a0a0b', '#121317', '#17191e', '#1c1e24', '#0d0e11'].map((color, idx) => (
+          {['#1e1d1b', '#24221f', '#2a2825', '#302e2a', '#1a1917'].map((color, idx) => (
             <rect
               key={idx}
               className="mo-curtain-col"

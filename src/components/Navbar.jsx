@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useTheme } from '../context/ThemeContext';
 import { profileData } from '../data/profileData';
+import SiteMenu from './SiteMenu';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,6 +29,7 @@ export default function Navbar() {
   const collapsedRef = useRef(false);
   const morphRef = useRef(null);
   const [collapsed, setCollapsed] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [canRefract] = useState(() => !!navigator.userAgentData?.brands?.some((b) => b.brand === 'Chromium'));
 
   // Keep activeSectionRef synced
@@ -62,6 +64,7 @@ export default function Navbar() {
 
   // Update sliding indicator position
   const moveIndicator = (targetKey, isClick = false) => {
+    if (!navLinksRef.current[targetKey]) return; // section only listed in the full menu
     setActiveSection(targetKey);
     const targetEl = navLinksRef.current[targetKey];
     const indicator = indicatorRef.current;
@@ -460,6 +463,18 @@ export default function Navbar() {
             </svg>
           )}
         </button>
+
+        <button
+          type="button"
+          className="nav-menu-btn"
+          aria-label="Open full menu"
+          aria-haspopup="dialog"
+          aria-expanded={menuOpen}
+          aria-controls="site-menu"
+          onClick={() => setMenuOpen(true)}
+        >
+          <i /><i />
+        </button>
         </div>
 
         <button
@@ -474,6 +489,8 @@ export default function Navbar() {
           <i /><i /><i />
         </button>
       </nav>
+
+      <SiteMenu open={menuOpen} onClose={() => setMenuOpen(false)} onGo={handleNavClick} />
     </>
   );
 }

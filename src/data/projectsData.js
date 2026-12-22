@@ -13,9 +13,10 @@ export const projects = [
     status: "Working Desktop App",
     transition: "organic-blob",
     transitionWord: "VOICE",
-    image: "/projects/vc-linkedin.webp",
-    imagePosition: "50% 0%", // keep the headline in view while the card drifts
-    accent: "#ea580c",
+    image: "/projects/plate-voice.webp",
+    thumb: "/projects/plate-voice-sm.webp",
+    plate: "One turned form. The left half is your voice, the right half is somebody else's.",
+    accent: "#a8a296",
     challenge: {
       tag: "01 // CONTEXT",
       title: "Realistic, Not Robotic",
@@ -69,7 +70,9 @@ export const projects = [
     status: "Open Source // v1.1.1",
     transition: "organic-blob",
     transitionWord: "PANELS",
-    image: "/projects/bookmark-floating.webp",
+    image: "/projects/plate-bookmarks.webp",
+    thumb: "/projects/plate-bookmarks-sm.webp",
+    plate: 'A card file you can reach from any page, with the ribbon left where you stopped.',
     github: "https://github.com/Masad791/BookmarkPanels",
     accent: "#8fb3c9",
     challenge: {
@@ -104,7 +107,8 @@ export const projects = [
       { src: "/projects/bookmark-overview.webp", caption: "// 01. Slide-in glass sidebar" },
       { src: "/projects/bookmark-any-site.webp", caption: "// 02. Works on top of any website" },
       { src: "/projects/bookmark-search.webp", caption: "// 03. Instant search across panels" },
-      { src: "/projects/bookmark-light.webp", caption: "// 04. Light theme" }
+      { src: "/projects/bookmark-light.webp", caption: "// 04. Light theme" },
+      { src: "/projects/bookmark-floating.webp", caption: "// 05. Floating panels on a new tab" }
     ],
     metrics: [
       { number: "0", label: "Servers. Your data stays in your browser" },
@@ -127,9 +131,12 @@ export const projects = [
     status: "Private Repository",
     transition: "organic-blob",
     transitionWord: "FINANCE",
-    image: "/projects/fms-ui.webp",
+    image: "/projects/plate-finance.webp",
+    thumb: "/projects/plate-finance-sm.webp",
+    plate: 'One large sum against many small entries. The beam only stays level if every one is counted.',
     gallery: [
-      { src: "/projects/fms-cover.webp", caption: "// Code. Image pipeline and route map" }
+      { src: "/projects/fms-cover.webp", caption: "// Code. Image pipeline and route map" },
+      { src: "/projects/fms-ui.webp", caption: "// Interface concept for the API" }
     ],
     accent: "#a3e635",
     challenge: {
@@ -180,7 +187,9 @@ export const projects = [
     status: "Open Source // MIT",
     transition: "organic-blob",
     transitionWord: "PULSE",
-    image: "/projects/devpulse-live.webp",
+    image: "/projects/plate-devpulse.webp",
+    thumb: "/projects/plate-devpulse-sm.webp",
+    plate: '54 pins for 54 sources, each as tall as its story. The green one made the top of the feed.',
     github: "https://github.com/Masad791/devpulse",
     challenge: {
       tag: "01 // CONTEXT",
@@ -212,7 +221,8 @@ export const projects = [
     },
     gallery: [
       { src: "/projects/devpulse-news.webp", caption: "// 01. Ranked news feed with live Buzz" },
-      { src: "/projects/devpulse-repos.webp", caption: "// 02. Trending repositories by topic" }
+      { src: "/projects/devpulse-repos.webp", caption: "// 02. Trending repositories by topic" },
+      { src: "/projects/devpulse-live.webp", caption: "// 03. Top stories" }
     ],
     metrics: [
       { number: "54", label: "News sources in one feed" },
@@ -234,9 +244,12 @@ export const projects = [
     status: "In Development",
     transition: "organic-blob",
     transitionWord: "CINEMA",
-    image: "/projects/cinebook-curtain.webp",
+    image: "/projects/plate-cinebook.webp",
+    thumb: "/projects/plate-cinebook-sm.webp",
+    plate: 'A full house in red velvet. One seat is lit, held for seven minutes while somebody pays.',
     gallery: [
-      { src: "/projects/cinebook-cover.webp", caption: "// Code. Atomic Redis seat hold" }
+      { src: "/projects/cinebook-cover.webp", caption: "// Code. Atomic Redis seat hold" },
+      { src: "/projects/cinebook-curtain.webp", caption: "// Landing page curtain" }
     ],
     challenge: {
       tag: "01 // CONTEXT",
@@ -286,7 +299,9 @@ export const projects = [
     status: "Working Desktop Tool",
     transition: "organic-blob",
     transitionWord: "UPSCALE",
-    image: "/projects/upscaler-saturn.webp",
+    image: "/projects/plate-upscaler.webp",
+    thumb: "/projects/plate-upscaler-sm.webp",
+    plate: 'One sphere at three resolutions: rough blocks, finer blocks, then the real curve.',
     challenge: {
       tag: "01 // CONTEXT",
       title: "Hour-Long Videos on a Laptop",
@@ -341,9 +356,12 @@ export const projects = [
     status: "Private Repository",
     transition: "organic-blob",
     transitionWord: "TASKS",
-    image: "/projects/taskflow-light.webp",
+    image: "/projects/plate-tasks.webp",
+    thumb: "/projects/plate-tasks-sm.webp",
+    plate: 'Three gates, one inside the other. How far the ball rolls depends on its permissions.',
     gallery: [
-      { src: "/projects/taskflow-cover.webp", caption: "// Code. Permission-guarded routes" }
+      { src: "/projects/taskflow-cover.webp", caption: "// Code. Permission-guarded routes" },
+      { src: "/projects/taskflow-light.webp", caption: "// Interface concept for the API" }
     ],
     challenge: {
       tag: "01 // CONTEXT",
@@ -393,8 +411,9 @@ export const projects = [
     status: "Interactive Experiment",
     transition: "organic-blob",
     transitionWord: "SINGULARITY",
-    image: "/projects/singularity-gr.webp",
-    video: "/projects/singularity-gr-loop.mp4",
+    image: "/projects/plate-singularity.webp",
+    thumb: "/projects/plate-singularity-sm.webp",
+    plate: 'A polished void with its disk, tilted the way light bends around it.',
     live: "https://singularity-five-kohl.vercel.app",
     challenge: {
       tag: "01 // CONTEXT",
@@ -425,7 +444,8 @@ export const projects = [
       ]
     },
     gallery: [
-      { src: "/projects/singularity-hunt.webp", caption: "// 01. The primary horizon feeding on the disk" }
+      { src: "/projects/singularity-hunt.webp", caption: "// 01. The primary horizon feeding on the disk" },
+      { src: "/projects/singularity-gr.webp", caption: "// 02. Ray-traced render from the live site" }
     ],
     metrics: [
       { number: "112,000", label: "Disk particles" },

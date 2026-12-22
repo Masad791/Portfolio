@@ -41,8 +41,8 @@ export default function Skills() {
               System Architecture
             </LiquidMetalText>
           </h2>
-          <p style={{ fontFamily: "'JetBrains Mono', monospace", color: '#ab3503f1' }}>
-            // The stack that powers the singularity
+          <p style={{ fontFamily: "'JetBrains Mono', monospace", color: 'var(--muted)' }}>
+            The tools behind everything below
           </p>
         </div>
         <div className="skills-grid">

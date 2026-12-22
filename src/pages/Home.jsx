@@ -5,9 +5,9 @@ import MorphSection from '../components/MorphSection';
 import Manifesto from '../components/Manifesto';
 import Skills from '../components/Skills';
 import WorkCanvas from '../components/WorkCanvas';
-import Capabilities from '../components/Capabilities';
+import WhatIBuild from '../components/WhatIBuild';
 import FeaturedWork from '../components/FeaturedWork';
-import ProjectPanels from '../components/ProjectPanels';
+import SpiralGallery from '../components/SpiralGallery';
 import Marquee from '../components/Marquee';
 import ContactForm from '../components/ContactForm';
 import Footer from '../components/Footer';
@@ -29,9 +29,9 @@ export default function Home() {
       <Manifesto />
       <Skills />
       <WorkCanvas />
-      <Capabilities />
+      <WhatIBuild />
       <FeaturedWork />
-      <ProjectPanels />
+      <SpiralGallery />
       <Marquee />
       <ContactForm />
       <Footer />

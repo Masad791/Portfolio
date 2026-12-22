@@ -58,9 +58,9 @@ export default function CustomCursor() {
     const animC = () => {
       cctx.clearRect(0, 0, cc.width, cc.height);
       const darkActive = document.documentElement.getAttribute('data-theme') === 'dark';
-      const coreColor = darkActive ? 'rgba(242,240,235,0.9)' : 'rgba(255,255,255,0.9)';
-      const innerColor = darkActive ? 'rgba(10,10,11,1)' : 'rgba(14,14,15,1)';
-      const strokeColor = 'rgba(255, 74, 28, 0.4)';
+      const coreColor = darkActive ? 'rgba(241,237,228,0.9)' : 'rgba(255,255,255,0.9)';
+      const innerColor = darkActive ? 'rgba(18,18,17,1)' : 'rgba(29,28,26,1)';
+      const strokeColor = 'rgba(168, 162, 150, 0.5)';
 
       // Core
       cctx.fillStyle = coreColor;

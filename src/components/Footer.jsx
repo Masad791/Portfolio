@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { profileData } from '../data/profileData';
+import FooterFog from './FooterFog';
 
 export default function Footer() {
   const footerRef = useRef(null);
@@ -28,6 +29,7 @@ export default function Footer() {
 
   return (
     <footer id="footer-bh" ref={footerRef}>
+      <FooterFog />
       <div className="footer-blend-top" />
 
       <div className="footer-content">

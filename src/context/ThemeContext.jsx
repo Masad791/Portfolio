@@ -1,9 +1,8 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
 export const LIQUID_METAL_PALETTE = {
-  // All light tones: grey/deep-orange stops made headings look dull on the dark background.
-  dark: ['#f4f4f5', '#d4d4d8', '#ff9a6b', '#e4e4e7', '#fafafa'],
-  light: ['#18181b', '#52525b', '#c2410c', '#27272a', '#3f3f46'],
+  dark: ['#f1ede4', '#d9d3c7', '#a8a296', '#e2ddd2', '#faf8f3'],
+  light: ['#1d1c1a', '#4a4741', '#6e6a62', '#2b2a27', '#3a3833'],
 };
 
 const ThemeContext = createContext();
@@ -17,11 +16,11 @@ export function ThemeProvider({ children }) {
     const isDark = theme === 'dark';
     if (isDark) {
       document.documentElement.setAttribute('data-theme', 'dark');
-      document.documentElement.style.backgroundColor = '#0a0a0b';
+      document.documentElement.style.backgroundColor = '#1e1d1b';
       localStorage.setItem('theme', 'dark');
     } else {
       document.documentElement.removeAttribute('data-theme');
-      document.documentElement.style.backgroundColor = '#ffffff';
+      document.documentElement.style.backgroundColor = '#f1ede4';
       localStorage.setItem('theme', 'light');
     }
 
