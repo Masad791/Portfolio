@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useRef, useState, useCallback, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Spring, engine, MoAudio, isReducedMotionPreferred } from 'motion-organic';
+import { Spring, engine, isReducedMotionPreferred } from 'motion-organic';
+import { sound } from '../lib/sound';
 
 const PortalTransitionContext = createContext(null);
 
@@ -114,10 +115,10 @@ export function PortalTransitionProvider({ children }) {
   const navigateWithPortal = useCallback(
     async (toUrl, clickEvent, options = {}) => {
       if (isAnimatingRef.current) return;
+      if (toUrl.startsWith('/project/')) sound.project();
 
       if (isReducedMotionPreferred && isReducedMotionPreferred()) {
         navigate(toUrl);
-        window.scrollTo({ top: 0, behavior: 'instant' });
         return;
       }
 
@@ -129,7 +130,6 @@ export function PortalTransitionProvider({ children }) {
 
       if (!svg || !spring) {
         navigate(toUrl);
-        window.scrollTo({ top: 0, behavior: 'instant' });
         isAnimatingRef.current = false;
         setIsTransitioning(false);
         return;
@@ -165,9 +165,6 @@ export function PortalTransitionProvider({ children }) {
           textWord.textContent = word;
           textBg.style.opacity = '0';
 
-          try {
-            MoAudio.play('portal', { velocity: 1.2 });
-          } catch {}
 
           // Phase 1: Dive straight into typography stencil (1x -> 40x scale)
           await new Promise((resolve) => {
@@ -185,12 +182,8 @@ export function PortalTransitionProvider({ children }) {
           });
 
           navigate(toUrl);
-          window.scrollTo({ top: 0, behavior: 'instant' });
           await new Promise((r) => setTimeout(r, 60));
 
-          try {
-            MoAudio.play('whoosh', { volume: 0.3 });
-          } catch {}
 
           // Phase 2: Fade & expand out to reveal destination
           await new Promise((resolve) => {
@@ -223,9 +216,6 @@ export function PortalTransitionProvider({ children }) {
           const maxR = Math.hypot(Math.max(cx, w - cx), Math.max(cy, h - cy)) * 1.15;
           const bladeEls = Array.from(apGroup.querySelectorAll('.mo-ap-blade'));
 
-          try {
-            MoAudio.play('shutter', { velocity: 1.3 });
-          } catch {}
 
           // Phase 1: Close blades over the viewport (0 -> 1)
           await new Promise((resolve) => {
@@ -243,12 +233,8 @@ export function PortalTransitionProvider({ children }) {
           });
 
           navigate(toUrl);
-          window.scrollTo({ top: 0, behavior: 'instant' });
           await new Promise((r) => setTimeout(r, 60));
 
-          try {
-            MoAudio.play('shutter', { velocity: 1.0 });
-          } catch {}
 
           // Phase 2: Snap open blades onto new page (1 -> 0)
           await new Promise((resolve) => {
@@ -283,9 +269,6 @@ export function PortalTransitionProvider({ children }) {
           curGroup.style.display = '';
           const colEls = Array.from(curGroup.querySelectorAll('.mo-curtain-col'));
 
-          try {
-            MoAudio.play('whoosh', { velocity: 1.2 });
-          } catch {}
 
           // Phase 1: Columns cascade downwards
           await new Promise((resolve) => {
@@ -303,12 +286,8 @@ export function PortalTransitionProvider({ children }) {
           });
 
           navigate(toUrl);
-          window.scrollTo({ top: 0, behavior: 'instant' });
           await new Promise((r) => setTimeout(r, 60));
 
-          try {
-            MoAudio.play('whoosh', { volume: 0.25 });
-          } catch {}
 
           // Phase 2: Columns sweep down to reveal
           await new Promise((resolve) => {
@@ -351,9 +330,6 @@ export function PortalTransitionProvider({ children }) {
         blobGroup.style.display = '';
         const maxR = Math.hypot(Math.max(cx, w - cx), Math.max(cy, h - cy)) * 1.25;
 
-        try {
-          MoAudio.play('liquid', { velocity: 1.1 });
-        } catch {}
 
         // Phase 1: Harmonic blob expands to cover screen
         await new Promise((resolve) => {
@@ -376,13 +352,9 @@ export function PortalTransitionProvider({ children }) {
           engine.add(spring);
         });
 
-        navigate(toUrl);
-        window.scrollTo({ top: 0, behavior: 'instant' });
+        navigate(toUrl); // ScrollHandler in App.jsx sets the scroll position
         await new Promise((r) => setTimeout(r, 60));
 
-        try {
-          MoAudio.play('whoosh', { volume: 0.25 });
-        } catch {}
 
         // Phase 2: Dilate aperture hole from center to reveal destination
         const centerCx = w / 2;
@@ -445,7 +417,7 @@ export function PortalTransitionProvider({ children }) {
       >
         <defs>
           <filter id="mo-rim-glow" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="0" stdDeviation="8" floodColor="var(--bh-red, #1d1c1a)" floodOpacity="0.85" />
+            <feDropShadow dx="0" dy="0" stdDeviation="8" floodColor="var(--bh-red, #1d1e21)" floodOpacity="0.85" />
             <feDropShadow dx="0" dy="0" stdDeviation="22" floodColor="#d7ed45" floodOpacity="0.45" />
           </filter>
         </defs>
@@ -454,14 +426,14 @@ export function PortalTransitionProvider({ children }) {
         <g ref={blobGroupRef}>
           <path
             ref={fillPathRef}
-            fill="var(--bg, #1e1d1b)"
+            fill="var(--bg, #222326)"
             fillRule="evenodd"
             d=""
           />
           <path
             ref={rimPathRef}
             fill="none"
-            stroke="var(--bh-red, #1d1c1a)"
+            stroke="var(--bh-red, #1d1e21)"
             strokeWidth="3.5"
             filter="url(#mo-rim-glow)"
             opacity="0"
@@ -471,7 +443,7 @@ export function PortalTransitionProvider({ children }) {
 
         {/* 2. Text Stencil Stargate Zoom Layer */}
         <g ref={textPortalGroupRef} style={{ display: 'none' }}>
-          <rect ref={textPortalBgRef} x="0" y="0" width="100%" height="100%" fill="var(--bg, #1e1d1b)" opacity="0" />
+          <rect ref={textPortalBgRef} x="0" y="0" width="100%" height="100%" fill="var(--bg, #222326)" opacity="0" />
           <text
             ref={textPortalWordRef}
             x="0"
@@ -479,7 +451,7 @@ export function PortalTransitionProvider({ children }) {
             textAnchor="middle"
             dominantBaseline="central"
             fill="var(--fg, #ffffff)"
-            stroke="var(--bh-red, #1d1c1a)"
+            stroke="var(--bh-red, #1d1e21)"
             strokeWidth="2"
             style={{
               fontFamily: '"Space Grotesk", sans-serif',
@@ -500,7 +472,7 @@ export function PortalTransitionProvider({ children }) {
             <path
               key={i}
               className="mo-ap-blade"
-              fill={i % 2 === 0 ? 'var(--bg, #1e1d1b)' : '#2a2825'}
+              fill={i % 2 === 0 ? 'var(--bg, #222326)' : '#2f3034'}
               stroke="var(--line, rgba(29, 28, 26, 0.3))"
               strokeWidth="1"
               d=""
@@ -510,7 +482,7 @@ export function PortalTransitionProvider({ children }) {
 
         {/* 4. Multi-Column Waterfall Curtain Layer */}
         <g ref={curtainGroupRef} style={{ display: 'none' }}>
-          {['#1e1d1b', '#24221f', '#2a2825', '#302e2a', '#1a1917'].map((color, idx) => (
+          {['#222326', '#28292d', '#2f3034', '#3a3b40', '#1a1b1e'].map((color, idx) => (
             <rect
               key={idx}
               className="mo-curtain-col"

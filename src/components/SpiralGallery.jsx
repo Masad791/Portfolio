@@ -31,6 +31,7 @@ export default function SpiralGallery() {
     let pos = null;
 
     const frame = () => {
+      if (!plateRefs.current[0]) return; // the page has just been left
       const r = el.getBoundingClientRect();
       const raw = clamp(-r.top / (r.height - window.innerHeight), 0, 1) * (N - 1);
       // Dwell a little on each plate so it faces you before the next one swings in.
@@ -106,7 +107,7 @@ export default function SpiralGallery() {
   const p = projects[active];
 
   return (
-    <section id="gallery" className="spiral" ref={sectionRef} style={{ '--plates': N }}>
+    <section id="projects" className="spiral" ref={sectionRef} style={{ '--plates': N }}>
       <div
         className="spiral-stage"
         onPointerDown={onPointerDown}
@@ -115,8 +116,8 @@ export default function SpiralGallery() {
         onPointerCancel={endDrag}
       >
         <header className="spiral-head container">
-          <h2>The Gallery</h2>
-          <p>Every project as an object. Scroll or drag to walk around it.</p>
+          <h2>Work</h2>
+          <p>Eight projects, each made into an object. Scroll or drag to walk around them.</p>
         </header>
 
         <div className="spiral-scene">

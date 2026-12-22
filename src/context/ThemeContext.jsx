@@ -1,8 +1,8 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
 export const LIQUID_METAL_PALETTE = {
-  dark: ['#f1ede4', '#d9d3c7', '#a8a296', '#e2ddd2', '#faf8f3'],
-  light: ['#1d1c1a', '#4a4741', '#6e6a62', '#2b2a27', '#3a3833'],
+  dark: ['#ffffff', '#d8d4c8', '#a8a397', '#efebdf', '#f8f5ed'],
+  light: ['#1d1e21', '#3f3d39', '#6b675e', '#2c2b29', '#1d1e21'],
 };
 
 const ThemeContext = createContext();
@@ -16,11 +16,11 @@ export function ThemeProvider({ children }) {
     const isDark = theme === 'dark';
     if (isDark) {
       document.documentElement.setAttribute('data-theme', 'dark');
-      document.documentElement.style.backgroundColor = '#1e1d1b';
+      document.documentElement.style.backgroundColor = '#222326';
       localStorage.setItem('theme', 'dark');
     } else {
       document.documentElement.removeAttribute('data-theme');
-      document.documentElement.style.backgroundColor = '#f1ede4';
+      document.documentElement.style.backgroundColor = '#f8f5ed';
       localStorage.setItem('theme', 'light');
     }
 

@@ -5,6 +5,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useTheme } from '../context/ThemeContext';
 import { profileData } from '../data/profileData';
 import SiteMenu from './SiteMenu';
+import MusicButton from './MusicButton';
+import { sound } from '../lib/sound';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,7 +16,6 @@ export default function Navbar() {
   const navigate = useNavigate();
 
   const [activeSection, setActiveSection] = useState('hero');
-  const [timeStr, setTimeStr] = useState('');
   const indicatorRef = useRef(null);
   const navLinksRef = useRef({});
   const activeSectionRef = useRef('hero');
@@ -36,31 +37,6 @@ export default function Navbar() {
   useEffect(() => {
     activeSectionRef.current = activeSection;
   }, [activeSection]);
-
-  // Clock in Karachi timezone
-  useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      try {
-        const datePart = now.toLocaleDateString('en-US', {
-          weekday: 'short',
-          month: 'short',
-          day: 'numeric',
-          timeZone: 'Asia/Karachi'
-        });
-        const timePart = now.toLocaleTimeString('en-US', {
-          timeZone: 'Asia/Karachi'
-        });
-        setTimeStr(`${datePart} // ${timePart}`);
-      } catch {
-        setTimeStr(now.toLocaleTimeString());
-      }
-    };
-
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
-  }, []);
 
   // Update sliding indicator position
   const moveIndicator = (targetKey, isClick = false) => {
@@ -93,6 +69,7 @@ export default function Navbar() {
     const timer = setTimeout(() => {
       moveIndicator(activeSectionRef.current, false);
     }, 200);
+    document.fonts?.ready.then(() => moveIndicator(activeSectionRef.current, false)); // widths change with the web font
     return () => clearTimeout(timer);
   }, []);
 
@@ -273,31 +250,38 @@ export default function Navbar() {
     const from = { width: nav.offsetWidth, height: nav.offsetHeight };
     const to = toCollapsed ? pill : full;
 
+    // One calm move: contents leave, the glass glides to its new size, the new contents arrive as it lands.
+    // Plain .to() everywhere so a change of direction carries on from wherever it is.
     if (toCollapsed) {
-      tl.to(inner, { opacity: 0, scale: 0.9, filter: 'blur(6px)', duration: 0.2, ease: 'power2.in' }, 0)
-        .fromTo(nav, from, { ...to, duration: 1.1, ease: 'elastic.out(1, 0.55)' }, 0.06)
-        .fromTo(dots, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2.6)' }, 0.32)
-        .fromTo(dots.children, { y: 0 }, { y: -4, duration: 0.16, ease: 'sine.out', yoyo: true, repeat: 1, stagger: 0.06 }, 0.5);
+      if (!Number(getComputedStyle(dots).opacity)) gsap.set(dots, { scale: 0.7 });
+      tl.to(inner, { opacity: 0, scale: 0.94, filter: 'blur(4px)', duration: 0.28, ease: 'power1.out' }, 0)
+        .fromTo(nav, from, { ...to, duration: 0.65, ease: 'power3.inOut' }, 0)
+        .to(dots, { opacity: 1, scale: 1, duration: 0.35, ease: 'power2.out' }, 0.38);
     } else {
-      tl.to(dots, { opacity: 0, scale: 0.4, duration: 0.18, ease: 'power2.in' }, 0)
-        .fromTo(nav, from, { ...to, duration: 1, ease: 'elastic.out(1, 0.65)' }, 0.04)
-        .fromTo(inner, { opacity: 0, scale: 0.92, filter: 'blur(6px)' },
-          { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.45, ease: 'power3.out', clearProps: 'filter,scale' }, 0.18);
+      if (!Number(getComputedStyle(inner).opacity)) gsap.set(inner, { scale: 0.94, filter: 'blur(4px)' });
+      tl.to(dots, { opacity: 0, scale: 0.7, duration: 0.18, ease: 'power1.out' }, 0)
+        .fromTo(nav, from, { ...to, duration: 0.65, ease: 'power3.inOut' }, 0)
+        .to(inner, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.4, ease: 'power2.out', clearProps: 'filter,scale' }, 0.3);
     }
-    // Droplet squash: wide and flat on impact, then springs back.
-    tl.fromTo(nav, { scaleX: 1, scaleY: 1 },
-      { keyframes: [{ scaleX: 1.08, scaleY: 0.86, duration: 0.14, ease: 'power2.out' },
-                    { scaleX: 0.97, scaleY: 1.05, duration: 0.18, ease: 'sine.inOut' },
-                    { scaleX: 1, scaleY: 1, duration: 0.5, ease: 'elastic.out(1, 0.4)' }] }, 0.06);
-    // Ripple the refraction while the glass moves, then let it settle.
+    // The refraction swells a little while the glass moves.
     if (rippleRef.current) {
-      tl.fromTo(rippleRef.current, { attr: { scale: 6 } },
-        { keyframes: [{ attr: { scale: 38 }, duration: 0.18, ease: 'power2.out' },
-                      { attr: { scale: 6 }, duration: 0.9, ease: 'power2.out' }] }, 0.04);
+      tl.to(rippleRef.current, { keyframes: [{ attr: { scale: 18 }, duration: 0.3, ease: 'sine.out' },
+        { attr: { scale: 6 }, duration: 0.5, ease: 'sine.inOut' }] }, 0);
     }
   };
 
   const openMenu = () => morph(false);
+
+  // The full-screen menu grows out of the nav bar and shrinks back into it, so tell it where the bar is.
+  const toggleSiteMenu = (open) => {
+    const menu = document.getElementById('site-menu'), r = navRef.current.getBoundingClientRect();
+    menu.style.transition = 'none';
+    menu.style.setProperty('--from', `${r.top}px ${window.innerWidth - r.right}px ${window.innerHeight - r.bottom}px ${r.left}px`);
+    void getComputedStyle(menu).clipPath; // apply it before the transition starts
+    menu.style.transition = '';
+    setMenuOpen(open);
+    if (open) sound.open(); else sound.close();
+  };
 
   // Full bar only at the very top (the hero). Anywhere else, any scroll closes it,
   // including after it was opened from the droplet.
@@ -306,8 +290,17 @@ export default function Navbar() {
     let lastY = window.scrollY;
     if (lastY >= TOP) morph(true, true);
 
+    // The contact section is inverted, so the bar inverts with it.
+    const root = document.documentElement;
+    const flip = () => {
+      const r = document.getElementById('contact')?.getBoundingClientRect();
+      root.classList.toggle('nav-flip', !!r && r.top < 42 && r.bottom > 42);
+    };
+    flip();
+
     const onScroll = () => {
       const y = window.scrollY;
+      flip();
       if (y < TOP) morph(false);
       else if (Math.abs(y - lastY) > 2) morph(true);
       lastY = y;
@@ -327,6 +320,7 @@ export default function Navbar() {
       document.removeEventListener('pointerdown', closeIfOutside);
       window.removeEventListener('keydown', onKey);
       morphRef.current?.kill();
+      root.classList.remove('nav-flip');
     };
   }, []);
 
@@ -356,13 +350,6 @@ export default function Navbar() {
 
   return (
     <>
-      <div className="side-detail side-left">
-        {profileData.established} // {profileData.coordinates}
-      </div>
-      <div className="side-detail side-right" id="time-date">
-        {timeStr || 'LOADING...'}
-      </div>
-
       {/* Refraction for the glass: low-frequency noise bends what's behind the nav. */}
       <svg className="nav-filter-defs" aria-hidden="true" focusable="false">
         <filter id="nav-liquid" x="-10%" y="-10%" width="120%" height="120%">
@@ -383,7 +370,7 @@ export default function Navbar() {
             data-target="hero"
             onClick={e => handleNavClick(e, 'hero')}
           >
-            <span>Index</span>
+            <span>Home</span>
             <span>Home</span>
           </a>
 
@@ -416,8 +403,8 @@ export default function Navbar() {
             data-target="contact"
             onClick={e => handleNavClick(e, 'contact')}
           >
-            <span>Hire</span>
-            <span>Hire</span>
+            <span>Contact</span>
+            <span>Contact</span>
           </a>
         </div>
 
@@ -464,6 +451,8 @@ export default function Navbar() {
           )}
         </button>
 
+        <MusicButton />
+
         <button
           type="button"
           className="nav-menu-btn"
@@ -471,7 +460,7 @@ export default function Navbar() {
           aria-haspopup="dialog"
           aria-expanded={menuOpen}
           aria-controls="site-menu"
-          onClick={() => setMenuOpen(true)}
+          onClick={() => toggleSiteMenu(true)}
         >
           <i /><i />
         </button>
@@ -490,7 +479,7 @@ export default function Navbar() {
         </button>
       </nav>
 
-      <SiteMenu open={menuOpen} onClose={() => setMenuOpen(false)} onGo={handleNavClick} />
+      <SiteMenu open={menuOpen} onClose={() => toggleSiteMenu(false)} onGo={handleNavClick} />
     </>
   );
 }

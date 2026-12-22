@@ -4,6 +4,7 @@ import { projects } from '../data/projectsData';
 import { useTheme, LIQUID_METAL_PALETTE } from '../context/ThemeContext';
 import { MoPortalLink } from '../context/PortalTransitionContext';
 import { LiquidMetalText } from 'motion-organic/react';
+import MusicButton from '../components/MusicButton';
 
 export default function ProjectDetailPage() {
   const { id } = useParams();
@@ -42,57 +43,59 @@ export default function ProjectDetailPage() {
           <span>Back to Works</span>
         </MoPortalLink>
         <span className="project-nav-center">
-          // PROJECT {project.num} OF {String(projects.length).padStart(2, '0')}
+          {currentIndex + 1} of {projects.length}
         </span>
-        <button
-          className="theme-toggle"
-          id="theme-toggle"
-          aria-label="Toggle Dark Mode"
-          onClick={toggleTheme}
-        >
-          {isDark ? (
-            <svg
-              id="sun-icon"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <circle cx="12" cy="12" r="5" />
-              <line x1="12" y1="1" x2="12" y2="3" />
-              <line x1="12" y1="21" x2="12" y2="23" />
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-              <line x1="1" y1="12" x2="3" y2="12" />
-              <line x1="21" y1="12" x2="23" y2="12" />
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-            </svg>
-          ) : (
-            <svg
-              id="moon-icon"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-            </svg>
-          )}
-        </button>
+        <div className="project-nav-tools">
+          <MusicButton />
+          <button
+            className="theme-toggle"
+            id="theme-toggle"
+            aria-label="Toggle Dark Mode"
+            onClick={toggleTheme}
+          >
+            {isDark ? (
+              <svg
+                id="sun-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="12" x2="23" y2="12" />
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+              </svg>
+            ) : (
+              <svg
+                id="moon-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            )}
+          </button>
+        </div>
       </header>
 
       {/* Main Case Study Content */}
       <main className="container">
         {/* 1. Project Hero */}
         <section className="project-hero">
-          <span className="project-hero-badge mo-glitch-text" data-text={project.badge}>{project.badge}</span>
           <h1>
             <LiquidMetalText
               key={`title-${isDark ? 'dark' : 'light'}-${project.id}`}
@@ -154,7 +157,6 @@ export default function ProjectDetailPage() {
           <section className="case-section">
             <div className="case-grid">
               <div className="case-left">
-                <h3>{project.challenge.tag}</h3>
                 <h2>{project.challenge.title}</h2>
               </div>
               <div className="case-right">
@@ -178,7 +180,6 @@ export default function ProjectDetailPage() {
           <section className="case-section">
             <div className="case-grid">
               <div className="case-left">
-                <h3>{project.architecture.tag}</h3>
                 <h2>
                   <LiquidMetalText
                     key={`arch-${isDark ? 'dark' : 'light'}-${project.id}`}
@@ -209,8 +210,7 @@ export default function ProjectDetailPage() {
         {project.gallery && project.gallery.length > 0 && (
           <section className="gallery-section">
             <div className="gallery-header">
-              <h3>03 // SHOWCASE</h3>
-              <h2>Visual Records & Interfaces</h2>
+              <h2>Screens</h2>
             </div>
             <div className="gallery-grid">
               {project.gallery.map((item, i) => (
@@ -248,7 +248,7 @@ export default function ProjectDetailPage() {
               word={nextProject.transitionWord || nextProject.title}
               className="next-project-link"
             >
-              <span className="sublabel mo-aurora-text">// NEXT CASE STUDY</span>
+              <span className="sublabel">Next project</span>
               <h2>
                 {nextProject.title} <span>→</span>
               </h2>
@@ -260,9 +260,9 @@ export default function ProjectDetailPage() {
       {/* Minimal Footer */}
       <footer className="minimal-page-footer">
         <div className="container page-footer-content">
-          <span>© 2026 Muhammad Asad // Software Engineer</span>
+          <span>© 2026 Muhammad Asad</span>
           <a href="mailto:muhammadasaddev31@gmail.com">muhammadasaddev31@gmail.com</a>
-          <Link to="/">Return to Home [↑]</Link>
+          <Link to="/">Back to home</Link>
         </div>
       </footer>
     </>

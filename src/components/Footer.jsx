@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { profileData } from '../data/profileData';
 import FooterFog from './FooterFog';
+import FooterInk from './FooterInk';
 
 export default function Footer() {
   const footerRef = useRef(null);
@@ -30,45 +31,38 @@ export default function Footer() {
   return (
     <footer id="footer-bh" ref={footerRef}>
       <FooterFog />
+      <div className="footer-mist" />
+      <FooterInk />
+      <div className="footer-mist is-front" />
       <div className="footer-blend-top" />
 
       <div className="footer-content">
         <div className="footer-columns-grid">
-          {/* Column 1: Headline & Status */}
+          {/* Column 1: Headline */}
           <div className="footer-col-left">
             <h2>
               {profileData.footerHeadline.line1} <br />
               <span className="by">{profileData.footerHeadline.highlight}</span>
             </h2>
-            <p className="footer-subtag">{profileData.footerHeadline.subtag}</p>
-            <div className="footer-status-badge">
-              <span className="footer-status-dot" />
-              <span>AVAILABLE FOR HIRE & FREELANCE</span>
-            </div>
           </div>
 
           {/* Column 2: Navigation */}
           <div className="footer-col-mid">
-            <span className="footer-col-label">/QUICK NAVIGATION</span>
+            <span className="footer-col-label">Explore</span>
             <div className="footer-nav-list">
               <a href="#hero" className="footer-nav-item" onClick={(e) => scrollToSection(e, 'hero')}>
-                <span className="item-num">01 //</span>
                 <span>Home</span>
               </a>
               <a href="#skills" className="footer-nav-item" onClick={(e) => scrollToSection(e, 'skills')}>
-                <span className="item-num">02 //</span>
-                <span>Stack & Architecture</span>
+                <span>Stack</span>
               </a>
               <a href="#projects" className="footer-nav-item" onClick={(e) => scrollToSection(e, 'projects')}>
-                <span className="item-num">03 //</span>
-                <span>Selected Works</span>
+                <span>Work</span>
               </a>
               <a href="#contact" className="footer-nav-item" onClick={(e) => scrollToSection(e, 'contact')}>
-                <span className="item-num">04 //</span>
-                <span>Contact & Inquiries</span>
+                <span>Contact</span>
               </a>
               <a href={profileData.gameUrl} className="footer-nav-item" target="_blank" rel="noopener noreferrer">
-                <span className="item-num">05 //</span>
                 <span>Play Stack World</span>
               </a>
             </div>
@@ -76,7 +70,7 @@ export default function Footer() {
 
           {/* Column 3: Direct Reach, WhatsApp, LinkedIn, GitHub */}
           <div className="footer-col-right">
-            <span className="footer-col-label">/DIRECT REACH & HIRE</span>
+            <span className="footer-col-label">Get in touch</span>
 
             <a href={profileData.socials.email} className="footer-email-bold" title="Send Email">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
@@ -126,26 +120,23 @@ export default function Footer() {
               </a>
             </div>
 
-            <div className="footer-actions">
-              <button
-                type="button"
-                className="back-to-top-btn"
-                id="footer-back-to-top"
-                onClick={handleBackToTop}
-              >
-                <span>Back to top</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <path d="M12 19V5M5 12l7-7 7 7" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
-            </div>
           </div>
         </div>
 
         {/* Bottom Meta Bar */}
         <div className="footer-meta-bar">
-          <span>© 2026 {profileData.fullName} // ALL RIGHTS and LEFTS RESERVED</span>
-          <span>{profileData.established} · {profileData.coordinates}</span>
+          <span>© 2026 {profileData.fullName}. All rights and lefts reserved.</span>
+          <button
+            type="button"
+            className="back-to-top-btn"
+            id="footer-back-to-top"
+            onClick={handleBackToTop}
+          >
+            <span>Back to top</span>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M12 19V5M5 12l7-7 7 7" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
         </div>
       </div>
 

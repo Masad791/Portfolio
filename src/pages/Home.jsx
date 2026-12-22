@@ -1,15 +1,10 @@
 import React, { useEffect } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Hero from '../components/Hero';
-import MorphSection from '../components/MorphSection';
-import Manifesto from '../components/Manifesto';
-import Skills from '../components/Skills';
-import WorkCanvas from '../components/WorkCanvas';
-import WhatIBuild from '../components/WhatIBuild';
-import FeaturedWork from '../components/FeaturedWork';
+import About from '../components/About';
+import Stack from '../components/Stack';
 import SpiralGallery from '../components/SpiralGallery';
-import Marquee from '../components/Marquee';
-import ContactForm from '../components/ContactForm';
+import Contact from '../components/Contact';
 import Footer from '../components/Footer';
 
 export default function Home() {
@@ -25,15 +20,10 @@ export default function Home() {
   return (
     <main>
       <Hero />
-      <MorphSection />
-      <Manifesto />
-      <Skills />
-      <WorkCanvas />
-      <WhatIBuild />
-      <FeaturedWork />
+      <About />
+      <Stack />
       <SpiralGallery />
-      <Marquee />
-      <ContactForm />
+      <Contact />
       <Footer />
     </main>
   );

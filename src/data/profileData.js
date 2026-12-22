@@ -3,11 +3,6 @@ export const profileData = {
   fullName: "Muhammad Asad",
   rolePrefix: "Software",
   roleHighlight: "Engineer",
-  version: "V 4.0.1",
-  status: "AVAILABLE",
-
-  established: "EST. 2026",
-  coordinates: "LAT 29.3957° N",
 
   email: "muhammadasaddev31@gmail.com",
 
@@ -25,9 +20,8 @@ export const profileData = {
   watermark: "MAD",
 
   footerHeadline: {
-    line1: "Scaling Start-ups",
-    highlight: "for Growth.",
-    subtag: "// Engineered with Precision & Speed"
+    line1: "Scaling Start‑ups",
+    highlight: "for Growth."
   },
 
   contactPitch: {
