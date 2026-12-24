@@ -8,12 +8,23 @@ gsap.registerPlugin(ScrollTrigger);
 
 const EMPTY = { name: '', message: '', email: '', 'bot-field': '' };
 
+// Opens WhatsApp with what they typed, ready to send. Empty form: the usual hello.
+const whatsappLink = ({ name, message, email }) => {
+  if (!message.trim()) return profileData.socials.whatsapp;
+  const text = [
+    `Hi Asad, I'm ${name.trim() || 'a visitor to your portfolio'} and I need help with ${message.trim()}`,
+    email.trim() && `Write back to me at ${email.trim()}`,
+  ].filter(Boolean).join('\n');
+  return `${profileData.socials.whatsapp.split('?')[0]}?text=${encodeURIComponent(text)}`;
+};
+
 // "Let's build." starts as one line, then scrolling parts it left and right and the message appears in the gap.
 // It opens once and stays open.
 export default function Contact() {
   const ref = useRef(null);
   const [form, setForm] = useState(EMPTY);
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  const [sent, setSent] = useState(EMPTY); // the last message, for the WhatsApp copy
 
   useGSAP(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -99,6 +110,7 @@ export default function Contact() {
       const data = await res.json();
       if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || res.status);
       setStatus('sent');
+      setSent(form);
       setForm(EMPTY);
     } catch (err) {
       console.error('Form submission error:', err);
@@ -129,11 +141,11 @@ export default function Contact() {
         </p>
         <div className="cta-send">
           <button type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending' : 'Send message'}</button>
-          <a href={profileData.socials.whatsapp} target="_blank" rel="noreferrer">or say hi on WhatsApp</a>
+          <a href={whatsappLink(form)} target="_blank" rel="noreferrer">{form.message.trim() ? 'or send it on WhatsApp' : 'or say hi on WhatsApp'}</a>
         </div>
         <p className="cta-status" role="status">
-          {status === 'sent' && "Thanks, your message is sent. I'll reply soon."}
-          {status === 'error' && <>That didn't send. Please email me at <a href={profileData.socials.email}>{profileData.email}</a>.</>}
+          {status === 'sent' && <>Thanks, your message is sent. For a faster reply, <a href={whatsappLink(sent)} target="_blank" rel="noreferrer">send it on WhatsApp too</a>.</>}
+          {status === 'error' && <>That didn't send. Please <a href={whatsappLink(form)} target="_blank" rel="noreferrer">send it on WhatsApp</a> or email me at <a href={profileData.socials.email}>{profileData.email}</a>.</>}
         </p>
       </form>
 
