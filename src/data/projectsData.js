@@ -169,40 +169,40 @@ export const projects = [
     id: "devpulse",
     num: "04",
     title: "DevPulse",
-    shortDesc: "An open-source tech news aggregator that merges 54 sources into one ranked feed, plus trending repos, discussions and issues to contribute to.",
-    summary: "DevPulse collects engineering news from 54 free sources (RSS feeds, Hacker News, Dev.to, Lobsters and Hugging Face papers) and ranks it into topic feeds, with a live Buzz panel from Bluesky and Mastodon. It runs on the Next.js 16 App Router with incremental static regeneration and no database.",
+    shortDesc: "An open-source tech news aggregator that merges 55 sources into one ranked feed, plus trending repos, discussions and issues to contribute to.",
+    summary: "DevPulse collects engineering news from 55 free sources (engineering blogs, Hacker News, Dev.to, Lobsters and Hugging Face papers) and ranks it into topic feeds, with a live Buzz panel from Bluesky and Mastodon. A background job collects everything every 15 minutes into Postgres, and the Next.js 16 pages read from there.",
     role: "Solo Developer",
     timeline: "2026",
-    stack: ["Next.js 16", "TypeScript", "Tailwind 4", "Vitest"],
+    stack: ["Next.js 16", "TypeScript", "Postgres", "Tailwind 4", "Vitest"],
     status: "Open source, MIT",
     transition: "organic-blob",
     transitionWord: "PULSE",
     image: "/projects/plate-devpulse.webp",
     thumb: "/projects/plate-devpulse-sm.webp",
-    plate: '54 pins for 54 sources, each as tall as its story. The green one made the top of the feed.',
+    plate: 'Every pin is a source, as tall as its story. The green one made the top of the feed.',
     github: "https://github.com/Masad791/devpulse",
     challenge: {
-      title: "One Feed From 54 Sources",
+      title: "One Feed From 55 Sources",
       paragraphs: [
         "Engineers follow news across a dozen sites with different formats, rate limits and ideas of what is popular. DevPulse turns all of that into one fast, ranked page per topic.",
         "Some data simply has no API: GitHub has no trending endpoint, so the repos page is built from GitHub search, ranking new and recently active repositories by stars."
       ],
       points: [
-        "12 topic feeds plus a personal 'For you' view",
+        "13 topic feeds plus a personal 'For you' view",
         "Trending repositories by topic and language",
         "Open issues to contribute to, filtered by label, language and repo",
         "Discussions ranked by comment heat across HN, Lobsters and Dev.to"
       ]
     },
     architecture: {
-      title: "A Pure Pipeline, Cached Once",
+      title: "Collect in the Background, Read Fast",
       paragraphs: [
-        "Each source is a small adapter. Their items flow into a pure pipeline that tags topics, removes duplicates, ranks and paginates, so the core logic is unit tested without any network.",
-        "The whole feed lives in a single cache entry, refreshed through a concurrency-limited fetch pool. Pages regenerate every 5 minutes (2 on the home page), and topic pages are not prebuilt, which avoids a cache stampede at build time."
+        "Each source is a small adapter. Their items flow into a pure pipeline that cleans links, tags topics, merges the same story from different sites and ranks it, so the core logic is unit tested without any network.",
+        "A scheduled job fetches every source every 15 minutes and writes to Postgres, with an advisory lock so two runs never overlap. Pages only read the database, so a slow source never slows a visitor. Most pages are static on the CDN and rebuild in the background after each run."
       ],
       points: [
-        "Pure pipeline: tag, dedupe, rank, paginate",
-        "One cached feed behind a concurrency-limited fetch pool",
+        "Pure pipeline: clean, tag, cluster, rank",
+        "Full-text search across every story collected",
         "Theme applied by an inline script before first paint",
         "CI on GitHub Actions: lint, typecheck, Vitest and build"
       ]
@@ -213,10 +213,10 @@ export const projects = [
       { src: "/projects/devpulse-live.webp", caption: "Top stories" }
     ],
     metrics: [
-      { number: "54", label: "News sources in one feed" },
-      { number: "12", label: "Topic feeds" },
-      { number: "5 min", label: "Page regeneration interval" },
-      { number: "0", label: "Databases needed" }
+      { number: "55", label: "News sources in one feed" },
+      { number: "13", label: "Topic feeds" },
+      { number: "15 min", label: "Between collection runs" },
+      { number: "0", label: "Accounts or cookies needed" }
     ]
   },
   {
